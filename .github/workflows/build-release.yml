@@ -55,9 +55,6 @@ jobs:
           commit_message: 'feat(build): update requirements.txt with exact versions'
           file_pattern: requirements.txt
 
-      - name: Set up UPX
-        run: choco install upx -y
-
       - name: Build EXE
         run: pyinstaller compile.spec
 

@@ -94,6 +94,9 @@ a = Analysis(
     noarchive=False,
 )
 
+# The UI is widgets-only (raster painting): the software OpenGL renderer is not needed.
+a.binaries = [b for b in a.binaries if os.path.basename(b[0]).lower() != 'opengl32sw.dll']
+
 pyz = PYZ(a.pure, a.zipped_data)
 
 exe = EXE(
@@ -107,8 +110,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
-    upx_exclude=[],
+    upx=False,
     runtime_tmpdir=None,
     console=False,
     disable_windowed_traceback=False,
